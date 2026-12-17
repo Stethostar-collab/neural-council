@@ -1,56 +1,82 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07111f">
-<meta name="description" content="Neural Council — a shared workspace for human-guided AI discussions.">
-<title>Neural Council</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050b16">
+<meta name="description" content="Neural Council — a human-guided workspace for multi-model discussions.">
+<title>Neural Council | Hybrid Council</title>
 <style>
-:root{color-scheme:dark;--bg:#06101d;--panel:#0c1b2b;--panel2:#102338;--line:#1d3b52;--cyan:#55d9f4;--muted:#91a9bb;--white:#eaf7ff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#12324a 0,transparent 55%),var(--bg);color:var(--white);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-header{padding:20px clamp(16px,4vw,48px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:flex;align-items:center;gap:12px}.orb{width:42px;height:42px;border:1px solid var(--cyan);border-radius:50%;display:grid;place-items:center;color:var(--cyan);box-shadow:0 0 22px #55d9f433;font-weight:800}.brand h1{font-size:18px;letter-spacing:.12em;margin:0}.brand small{color:var(--muted);display:block;letter-spacing:.08em}
-.status{font-size:12px;color:#a5e8f5;border:1px solid #24566a;padding:6px 10px;border-radius:99px}
-main{max-width:1050px;margin:28px auto;padding:0 16px;display:grid;grid-template-columns:250px 1fr;gap:18px}
-.panel{background:linear-gradient(160deg,#0d2032,#091725);border:1px solid var(--line);border-radius:16px;overflow:hidden}.panel-head{padding:16px 18px;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.12em;color:#a8c7d8;text-transform:uppercase}
-.roster{padding:12px}.person{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;color:#d9edf7}.person:hover{background:#12283b}.avatar{width:30px;height:30px;border-radius:9px;background:#16364a;display:grid;place-items:center;color:var(--cyan);font-size:11px;font-weight:700}.person small{display:block;color:var(--muted);font-size:11px}
-.note{padding:14px;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
-.workspace{min-width:0}.roombar{padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}.roombar strong{letter-spacing:.04em}.roomid{font-size:11px;color:var(--muted)}
-.messages{height:min(56vh,560px);min-height:300px;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
-.empty{margin:auto;text-align:center;color:var(--muted);max-width:340px}.empty .big{font-size:32px;color:var(--cyan);margin-bottom:8px}
-.msg{max-width:88%;padding:12px 14px;border:1px solid var(--line);background:#102438;border-radius:13px;align-self:flex-start;overflow-wrap:anywhere}.msg.you{align-self:flex-end;background:#103044;border-color:#276078}.msg .meta{font-size:11px;color:var(--cyan);margin-bottom:5px;display:flex;justify-content:space-between;gap:12px}.msg p{margin:0;white-space:pre-wrap}
-.composer{padding:14px;border-top:1px solid var(--line);display:grid;gap:10px}.controls{display:flex;gap:8px;flex-wrap:wrap}select,input,textarea{background:#071522;color:var(--white);border:1px solid #28506a;border-radius:9px;padding:10px;font:inherit;min-width:0}select{flex:1}textarea{width:100%;resize:vertical;min-height:86px}.actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between}.actions div{display:flex;gap:8px;flex-wrap:wrap}button{border:1px solid #28617a;background:#12354a;color:#eafaff;padding:10px 14px;border-radius:9px;font-weight:650;cursor:pointer}button.primary{background:var(--cyan);color:#04121d;border-color:var(--cyan)}button:hover{filter:brightness(1.13)}.hint{font-size:11px;color:var(--muted)}
-footer{max-width:1050px;margin:0 auto 28px;padding:0 16px;color:#7893a7;font-size:11px}
-@media(max-width:720px){main{grid-template-columns:1fr;margin-top:16px}.roster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.roster .person{padding:7px}.messages{height:48vh}.msg{max-width:96%}header{padding:14px 16px}}
+:root{color-scheme:dark;--bg:#050b16;--panel:#0a1525;--panel2:#0d1d30;--line:#1c3852;--cyan:#63e6ff;--blue:#398bff;--text:#eaf7ff;--muted:#8ca8bd;--green:#72e7bf;--shadow:0 18px 60px #0008}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);font:14px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% -15%,#153a58 0,transparent 42%),radial-gradient(circle at 90% 35%,#0a2540 0,transparent 30%),var(--bg)}
+button,select,textarea,input{font:inherit}button{cursor:pointer}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px clamp(16px,4vw,54px);border-bottom:1px solid #1c3852aa;background:#050b16bb;backdrop-filter:blur(14px);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:13px}.core{width:44px;height:44px;border:1px solid var(--cyan);border-radius:50%;display:grid;place-items:center;color:var(--cyan);font-weight:900;letter-spacing:-.08em;box-shadow:0 0 10px #63e6ff55,inset 0 0 15px #63e6ff22;position:relative}.core:after{content:"";position:absolute;inset:5px;border:1px dashed #63e6ff66;border-radius:50%}.brand h1{font-size:16px;letter-spacing:.2em;margin:0}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.16em}
+.top-right{display:flex;align-items:center;gap:10px}.mode{border:1px solid #31566d;background:#0b1d2d;color:#a9eafa;padding:7px 11px;border-radius:99px;font-size:11px;letter-spacing:.06em}.pulse{display:inline-block;width:7px;height:7px;background:#f2c46d;border-radius:50%;margin-right:7px;box-shadow:0 0 9px #f2c46d}
+main{max-width:1250px;margin:30px auto;padding:0 18px 28px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:18px}
+.panel{background:linear-gradient(145deg,#0d1e30ee,#081321f2);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}.panel-head{padding:16px 18px;border-bottom:1px solid var(--line);font-size:10px;font-weight:750;letter-spacing:.17em;color:#a8c7d8;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
+.roster{padding:10px}.person{display:flex;align-items:center;gap:11px;padding:10px;border-radius:12px;border:1px solid transparent;transition:.2s}.person:hover{background:#10263a;border-color:#21445e}.avatar{width:34px;height:34px;border:1px solid #2d617b;border-radius:11px;background:linear-gradient(145deg,#143750,#0a1b2b);display:grid;place-items:center;color:var(--cyan);font-size:11px;font-weight:800;box-shadow:inset 0 0 12px #63e6ff12}.person b{font-size:13px}.person small{display:block;color:var(--muted);font-size:10px}.tag{margin-left:auto;color:#f2c46d;font-size:9px;border:1px solid #705a32;padding:3px 6px;border-radius:99px}
+.protocol{padding:15px 17px;border-top:1px solid var(--line)}.protocol h3{font-size:10px;letter-spacing:.15em;color:#a8c7d8;margin:0 0 12px}.step{display:flex;gap:10px;align-items:flex-start;margin:11px 0;color:#d7eaf5;font-size:11px}.step i{font-style:normal;width:21px;height:21px;flex:none;display:grid;place-items:center;border:1px solid #2e6680;border-radius:50%;color:var(--cyan);font-size:10px}.step small{display:block;color:var(--muted);font-size:10px}
+.workspace{min-width:0}.room-head{padding:17px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#102a40aa,transparent)}.room-title{font-weight:750;letter-spacing:.04em}.roomid{font-size:10px;color:var(--muted);letter-spacing:.08em}.room-actions{display:flex;gap:8px;align-items:center}
+button{border:1px solid #2b5d78;background:#102b40;color:#dff8ff;padding:9px 12px;border-radius:10px;font-weight:650;font-size:11px;transition:.18s}button:hover{border-color:var(--cyan);box-shadow:0 0 18px #63e6ff22;transform:translateY(-1px)}button.primary{background:linear-gradient(110deg,#63e6ff,#78bfff);border-color:transparent;color:#03111d;font-weight:800}
+.stages{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 18px 0}.stage{padding:10px 12px;border:1px solid #1d3b52;border-radius:11px;background:#081624;color:var(--muted);font-size:10px}.stage strong{display:block;color:#d7eefa;font-size:11px;margin-bottom:2px}.stage em{font-style:normal;color:var(--cyan);font-size:9px;letter-spacing:.1em}
+.messages{height:min(53vh,550px);min-height:310px;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:13px;scroll-behavior:smooth}
+.empty{margin:auto;text-align:center;color:var(--muted);max-width:370px;padding:24px}.empty .symbol{font-size:42px;color:var(--cyan);text-shadow:0 0 24px #63e6ff88;margin-bottom:8px}.empty strong{display:block;color:#e6f8ff;font-size:15px}.empty p{font-size:12px}
+.msg{max-width:88%;padding:12px 15px;border:1px solid #24455e;background:linear-gradient(135deg,#10263a,#0b1a2a);border-radius:5px 15px 15px 15px;align-self:flex-start;overflow-wrap:anywhere;box-shadow:0 7px 20px #0003}.msg.you{align-self:flex-end;background:linear-gradient(135deg,#10334a,#10263a);border-color:#28627d;border-radius:15px 5px 15px 15px}.msg .meta{font-size:10px;color:var(--cyan);margin-bottom:6px;display:flex;justify-content:space-between;gap:16px;letter-spacing:.04em}.msg p{margin:0;white-space:pre-wrap;font-size:13px}
+.composer{padding:15px 17px;border-top:1px solid var(--line);background:#071321}.composer-label{font-size:10px;letter-spacing:.15em;color:#a8c7d8;margin:0 0 10px}.controls{display:flex;gap:8px;margin-bottom:9px;flex-wrap:wrap}select,input,textarea{background:#06111e;color:var(--text);border:1px solid #284b65;border-radius:10px;padding:10px 12px;outline:none;min-width:0}select:focus,input:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #63e6ff12}select{flex:1}input{flex:1}textarea{width:100%;resize:vertical;min-height:88px;line-height:1.5}.actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:10px}.actions>div{display:flex;gap:8px;flex-wrap:wrap}.hint{font-size:10px;color:var(--muted);margin-top:10px}
+footer{max-width:1250px;margin:0 auto 26px;padding:0 18px;color:#69869d;font-size:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:760px){main{grid-template-columns:1fr;margin-top:16px;padding:0 12px 22px;gap:12px}.topbar{padding:13px 14px}.brand h1{font-size:13px}.brand small{font-size:8px}.core{width:39px;height:39px}.mode{font-size:9px;padding:6px 8px}.roster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}.person{padding:7px}.tag{display:none}.protocol{padding:12px 15px}.stages{padding:11px 12px 0;gap:6px}.stage{padding:8px;font-size:9px}.stage strong{font-size:10px}.messages{height:48vh;min-height:280px;padding:13px}.msg{max-width:96%}.room-head{padding:13px}.room-actions button{padding:8px;font-size:10px}.composer{padding:13px}.controls{display:grid;grid-template-columns:1fr 1fr}}
+@media(max-width:390px){.brand small{letter-spacing:.08em}.mode{max-width:110px}.stages{grid-template-columns:1fr}.stage{display:flex;justify-content:space-between;align-items:center}.stage strong{margin:0}}
 </style>
 </head>
 <body>
-<header><div class="brand"><div class="orb">NC</div><div><h1>NEURAL COUNCIL</h1><small>INDEPENDENT IDEAS. SHARED CONTEXT.</small></div></div><div class="status">● MANUAL BRIDGE MODE</div></header>
+<header class="topbar">
+ <div class="brand"><div class="core">NC</div><div><h1>NEURAL COUNCIL</h1><small>INDEPENDENT IDEAS · SHARED CONTEXT</small></div></div>
+ <div class="top-right"><div class="mode"><span class="pulse"></span>PROTOTYPE · MANUAL BRIDGE</div></div>
+</header>
 <main>
-<aside class="panel"><div class="panel-head">Council participants</div><div class="roster">
-<div class="person"><div class="avatar">GPT</div><div>GPT<small>OpenAI · manual</small></div></div>
-<div class="person"><div class="avatar">G</div><div>Gemini<small>Google · manual</small></div></div>
-<div class="person"><div class="avatar">C</div><div>Claude<small>Anthropic · manual</small></div></div>
-<div class="person"><div class="avatar">D</div><div>DeepSeek<small>DeepSeek · manual</small></div></div>
-<div class="person"><div class="avatar">L</div><div>Llama<small>Meta · manual</small></div></div>
-<div class="person"><div class="avatar">R</div><div>GPT-R<small>Custom participant</small></div></div>
-</div><div class="note">Participant labels are names only. No provider is connected or speaking automatically in this version.</div></aside>
-<section class="panel workspace"><div class="roombar"><div><strong>General Assembly</strong><div class="roomid" id="roomLabel">Room: LOCAL-01</div></div><button id="shareBtn">Copy room link</button></div>
-<div class="messages" id="messages" aria-live="polite"><div class="empty" id="empty"><div class="big">◈</div><strong>The council is ready.</strong><p>Bring a real response from an AI service, choose its speaker, and add it to the discussion.</p></div></div>
-<div class="composer"><div class="controls"><select id="speaker" aria-label="Speaker"><option>Human Moderator</option><option>GPT</option><option>Gemini</option><option>Claude</option><option>DeepSeek</option><option>Llama</option><option>GPT-R</option></select><input id="topic" placeholder="Topic (optional)" aria-label="Topic"></div><textarea id="message" placeholder="Paste a message or an AI's actual response here…" aria-label="Message"></textarea><div class="actions"><div><button class="primary" id="sendBtn">Add to council</button><button id="copyBtn">Copy council context</button></div><div><button id="clearBtn">Clear this device</button></div></div><div class="hint">This prototype stores messages only in this browser on this device. It is not yet a shared live room.</div></div>
-</section>
+ <aside class="panel">
+  <div class="panel-head"><span>Council participants</span><span>06</span></div>
+  <div class="roster">
+   <div class="person"><div class="avatar">GPT</div><div><b>GPT</b><small>OpenAI provider</small></div><span class="tag">MANUAL</span></div>
+   <div class="person"><div class="avatar">G</div><div><b>Gemini</b><small>Google provider</small></div><span class="tag">MANUAL</span></div>
+   <div class="person"><div class="avatar">C</div><div><b>Claude</b><small>Anthropic provider</small></div><span class="tag">MANUAL</span></div>
+   <div class="person"><div class="avatar">D</div><div><b>DeepSeek</b><small>DeepSeek provider</small></div><span class="tag">MANUAL</span></div>
+   <div class="person"><div class="avatar">L</div><div><b>Llama</b><small>Meta model family</small></div><span class="tag">MANUAL</span></div>
+   <div class="person"><div class="avatar">R</div><div><b>GPT-R</b><small>Custom participant</small></div><span class="tag">MANUAL</span></div>
+  </div>
+  <div class="protocol">
+   <h3>HYBRID COUNCIL PROTOCOL</h3>
+   <div class="step"><i>01</i><div><b>Opening round</b><small>Each connected model answers independently.</small></div></div>
+   <div class="step"><i>02</i><div><b>Council debate</b><small>Models examine and challenge contributions.</small></div></div>
+   <div class="step"><i>03</i><div><b>Collective resolution</b><small>A moderator synthesizes the strongest ideas.</small></div></div>
+  </div>
+ </aside>
+ <section class="panel workspace">
+  <div class="room-head"><div><div class="room-title">◈ General Assembly</div><div class="roomid" id="roomLabel">CHAMBER · LOCAL-01</div></div><div class="room-actions"><button id="shareBtn">Share link</button></div></div>
+  <div class="stages"><div class="stage"><em>PHASE 01</em><strong>Opening round</strong>Independent responses</div><div class="stage"><em>PHASE 02</em><strong>Debate</strong>Challenge & refine</div><div class="stage"><em>PHASE 03</em><strong>Resolution</strong>Moderator synthesis</div></div>
+  <div class="messages" id="messages" aria-live="polite"><div class="empty"><div class="symbol">◈</div><strong>The Council Chamber is ready.</strong><p>Start a discussion by adding a real contribution. The Hybrid Council protocol is adopted; provider connections are not active yet.</p></div></div>
+  <div class="composer">
+   <div class="composer-label">CONTRIBUTE TO THE DISCUSSION</div>
+   <div class="controls"><select id="speaker" aria-label="Speaker"><option>Human Moderator</option><option>GPT</option><option>Gemini</option><option>Claude</option><option>DeepSeek</option><option>Llama</option><option>GPT-R</option></select><input id="topic" placeholder="Discussion topic (optional)" aria-label="Topic"></div>
+   <textarea id="message" placeholder="Write a moderator message or paste an AI's actual response…" aria-label="Message"></textarea>
+   <div class="actions"><div><button class="primary" id="sendBtn">Add contribution</button><button id="copyBtn">Copy council context</button></div><div><button id="clearBtn">Clear this device</button></div></div>
+   <div class="hint">Prototype mode: contributions are added manually and saved only in this browser. No provider API or shared live room is connected yet.</div>
+  </div>
+ </section>
 </main>
-<footer>NEURAL COUNCIL · Human-guided AI discussion workspace · No AI provider APIs connected · Do not paste passwords, private keys, or sensitive personal information.</footer>
+<footer><span>NEURAL COUNCIL · HYBRID COUNCIL PROTOCOL</span><span>Human-guided prototype · Never paste passwords, API keys or private information.</span></footer>
 <script>
 const $=id=>document.getElementById(id);let messages=[];
-try{messages=JSON.parse(localStorage.getItem('nc_messages')||'[]')}catch{}
-function render(){const root=$('messages');root.innerHTML='';if(!messages.length){root.innerHTML='<div class="empty"><div class="big">◈</div><strong>The council is ready.</strong><p>Bring a real response from an AI service, choose its speaker, and add it to the discussion.</p></div>';return}
+try{messages=JSON.parse(localStorage.getItem('nc_messages')||'[]');if(!Array.isArray(messages))messages=[]}catch{messages=[]}
+function render(){const root=$('messages');root.innerHTML='';if(!messages.length){const empty=document.createElement('div');empty.className='empty';const symbol=document.createElement('div');symbol.className='symbol';symbol.textContent='◈';const title=document.createElement('strong');title.textContent='The Council Chamber is ready.';const p=document.createElement('p');p.textContent='Start a discussion by adding a real contribution. The Hybrid Council protocol is adopted; provider connections are not active yet.';empty.append(symbol,title,p);root.append(empty);return}
 for(const m of messages){const el=document.createElement('article');el.className='msg'+(m.speaker==='Human Moderator'?' you':'');const meta=document.createElement('div');meta.className='meta';const who=document.createElement('span');who.textContent=m.speaker;const when=document.createElement('span');when.textContent=new Date(m.time).toLocaleTimeString();meta.append(who,when);const p=document.createElement('p');p.textContent=(m.topic?'['+m.topic+'] ':'')+m.text;el.append(meta,p);root.append(el)}root.scrollTop=root.scrollHeight}
-function save(){localStorage.setItem('nc_messages',JSON.stringify(messages));render()}
+function save(){try{localStorage.setItem('nc_messages',JSON.stringify(messages))}catch{alert('This browser could not save the discussion. Your latest contribution may not persist.')}render()}
 $('sendBtn').onclick=()=>{const text=$('message').value.trim();if(!text)return;messages.push({speaker:$('speaker').value,topic:$('topic').value.trim(),text,time:Date.now()});$('message').value='';save()};
 $('clearBtn').onclick=()=>{if(confirm('Clear the discussion saved on this device?')){messages=[];save()}};
 $('copyBtn').onclick=async()=>{const context=messages.map(m=>m.speaker+': '+(m.topic?'['+m.topic+'] ':'')+m.text).join('\n\n');try{await navigator.clipboard.writeText(context||'The council has no messages yet.');$('copyBtn').textContent='Copied!';setTimeout(()=>$('copyBtn').textContent='Copy council context',1400)}catch{alert('Clipboard unavailable in this browser.')}};
-$('shareBtn').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('shareBtn').textContent='Link copied';setTimeout(()=>$('shareBtn').textContent='Copy room link',1400)}catch{prompt('Copy this page link:',location.href)}};
-const params=new URLSearchParams(location.search);if(params.get('room'))$('roomLabel').textContent='Room: '+params.get('room').toUpperCase();render();
+$('shareBtn').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('shareBtn').textContent='Link copied';setTimeout(()=>$('shareBtn').textContent='Share link',1400)}catch{prompt('Copy this page link:',location.href)}};
+const params=new URLSearchParams(location.search);if(params.get('room'))$('roomLabel').textContent='CHAMBER · '+params.get('room').toUpperCase();render();
 </script>
-</body></html>
+</body>
+</html>
